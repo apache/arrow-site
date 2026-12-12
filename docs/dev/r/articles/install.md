@@ -128,8 +128,7 @@ inside the package icon](r_source_libarrow_binary.png)
 
 Another way of achieving faster installation with all key features
 enabled is to use static libarrow binaries we host. These are used
-automatically on many Linux distributions (x86_64 architecture only),
-according to the
+automatically on many Linux distributions, according to the
 [allowlist](https://github.com/apache/arrow/blob/main/r/tools/nixlibs-allowlist.txt).
 If your distribution isn’t in the list, you can opt-in by setting the
 `NOT_CRAN` environment variable before you call
@@ -348,7 +347,7 @@ See below for more in-depth explanations of these environment variables.
   skip this option altogether, or you can specify a string
   “distro-version” that corresponds to a binary that is available, to
   override what this function may discover by default. Possible values
-  are: “linux-x86_64”, “linux-aarch64”.
+  are: “linux-x86_64”, “linux-arm64”.
 - `LIBARROW_BUILD` : If set to `false`, the build script will not
   attempt to build the C++ from source. This means you will only get a
   working arrow R package if a prebuilt binary is found. Use this if you

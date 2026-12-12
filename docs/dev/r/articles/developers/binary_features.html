@@ -148,11 +148,19 @@ the box.</p>
 <h3 id="current-binary-feature-set">Current binary feature set<a class="anchor" aria-label="anchor" href="#current-binary-feature-set"></a>
 </h3>
 <table class="table">
+<colgroup>
+<col width="24%">
+<col width="9%">
+<col width="12%">
+<col width="17%">
+<col width="36%">
+</colgroup>
 <thead><tr class="header">
 <th>Platform</th>
 <th>S3</th>
 <th>GCS</th>
 <th>Azure</th>
+<th>Configured in</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -160,18 +168,24 @@ the box.</p>
 <td>ON</td>
 <td>ON</td>
 <td>ON</td>
+<td><code>dev/tasks/r/github.packages.yml</code></td>
 </tr>
 <tr class="even">
-<td>Windows</td>
+<td>Windows (ARM64, x86_64)</td>
 <td>ON</td>
 <td>ON</td>
 <td>OFF</td>
+<td>
+<code>ci/scripts/r_windows_build.sh</code>
+(<code>ci/scripts/PKGBUILD</code> for the Rtools40 binary)</td>
 </tr>
 <tr class="odd">
-<td>Linux (x86_64)</td>
+<td>Linux (ARM64, x86_64)</td>
 <td>ON</td>
 <td>ON</td>
 <td>ON</td>
+<td>
+<code>compose.yaml</code> (<code>ubuntu-cpp-static</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -411,7 +425,9 @@ source</a>) the environment variables to look for are
 </tr>
 <tr class="even">
 <td>Windows</td>
-<td><code>ci/scripts/PKGBUILD</code></td>
+<td>
+<code>ci/scripts/r_windows_build.sh</code>
+(<code>ci/scripts/PKGBUILD</code> for the Rtools40 binary)</td>
 <td>
 <code>ARROW_GCS=ON</code>, <code>ARROW_S3=ON</code>
 </td>
@@ -432,94 +448,15 @@ source</a>) the environment variables to look for are
 <h2 id="r-universe-builds">R-universe builds<a class="anchor" aria-label="anchor" href="#r-universe-builds"></a>
 </h2>
 <p><a href="https://apache.r-universe.dev/arrow" class="external-link">R-universe</a> builds
-the Arrow R package for users who want newer versions than CRAN.
-R-universe behavior varies by platform and architecture:</p>
-<table class="table">
-<thead><tr class="header">
-<th>Platform</th>
-<th>Architecture</th>
-<th>Build method</th>
-<th>Features</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>macOS</td>
-<td>ARM64</td>
-<td>Downloads prebuilt binary</td>
-<td>Full (S3 + GCS)</td>
-</tr>
-<tr class="even">
-<td>macOS</td>
-<td>x86_64</td>
-<td>Downloads prebuilt binary</td>
-<td>Full (S3 + GCS)</td>
-</tr>
-<tr class="odd">
-<td>Windows</td>
-<td>x86_64</td>
-<td>Downloads prebuilt binary</td>
-<td>Full (S3 + GCS)</td>
-</tr>
-<tr class="even">
-<td>Windows</td>
-<td>ARM64</td>
-<td>Not supported</td>
-<td>NA</td>
-</tr>
-<tr class="odd">
-<td>Linux</td>
-<td>x86_64</td>
-<td>Downloads prebuilt binary</td>
-<td>Full (S3 + GCS)</td>
-</tr>
-<tr class="even">
-<td>Linux</td>
-<td>ARM64</td>
-<td>Builds from source</td>
-<td>S3 only (no GCS)</td>
-</tr>
-</tbody>
-</table>
-<div class="section level3">
-<h3 id="why-linux-arm64-builds-from-source">Why Linux ARM64 builds from source<a class="anchor" aria-label="anchor" href="#why-linux-arm64-builds-from-source"></a>
-</h3>
-<p>We only publish prebuilt Linux binaries for x86_64 architecture. The
-binary selection logic in <code>r/tools/nixlibs.R</code> (line 263)
-explicitly checks for this:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">identical</span>(os, <span class="st">"darwin"</span>) <span class="sc">||</span> (<span class="fu">identical</span>(os, <span class="st">"linux"</span>) <span class="sc">&amp;&amp;</span> <span class="fu">identical</span>(arch, <span class="st">"x86_64"</span>))) {</span></code></pre></div>
-<p>When R-universe builds on Linux ARM64 runners, no binary is
-available, so it falls back to building from source using
-<code>build_arrow_static.sh</code>. Since GCS defaults to OFF in that
-script, Linux ARM64 users don’t get GCS support.</p>
-</div>
-<div class="section level3">
-<h3 id="enabling-gcs-for-linux-arm64">Enabling GCS for Linux ARM64<a class="anchor" aria-label="anchor" href="#enabling-gcs-for-linux-arm64"></a>
-</h3>
-<p>To provide full feature parity for Linux ARM64, we would need to:</p>
-<ol style="list-style-type: decimal">
-<li>Add an ARM64 Linux build job to
-<code>dev/tasks/r/github.packages.yml</code>
-</li>
-<li>Update <code>select_binary()</code> in <code>nixlibs.R</code> to
-recognize <code>linux-aarch64</code>
-</li>
-<li>Add the artifact pattern to <code>dev/tasks/tasks.yml</code>
-</li>
-<li>Update the nightly upload workflow</li>
-</ol>
-<p>See <a href="https://github.com/apache/arrow/issues/36193" class="external-link">GH-36193</a> for
-tracking this work.</p>
-<p>Alternatively, changing the GCS default in
-<code>build_arrow_static.sh</code> from <code>OFF</code> to
-<code>$ARROW_DEFAULT_PARAM</code> would enable GCS for all source
-builds, including Linux ARM64 on R-universe.</p>
-</div>
+the Arrow R package for users who want newer versions than CRAN. The
+build normally downloads the prebuilt libarrow binary, so it has the
+feature set described above.</p>
 </div>
 <div class="section level2">
 <h2 id="checking-installed-features">Checking installed features<a class="anchor" aria-label="anchor" href="#checking-installed-features"></a>
 </h2>
 <p>Users can check which features are enabled in their installation:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Show all capabilities</span></span>
 <span><span class="fu">arrow</span><span class="fu">::</span><span class="fu"><a href="../../reference/arrow_info.html">arrow_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
