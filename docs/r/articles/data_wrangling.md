@@ -356,7 +356,7 @@ sw |>
 ```
 
     ## duckdb keeps downloaded extensions and secrets in a temporary directory:
-    ## i /tmp/RtmpBoFpWW/duckdb
+    ## i /tmp/Rtmp9DFobm/duckdb
     ## This is removed when the R session ends.
     ## * Extensions are re-downloaded each session.
     ## * Secrets are lost.
