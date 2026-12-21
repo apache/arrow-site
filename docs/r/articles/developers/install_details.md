@@ -32,8 +32,8 @@ An overview of these scripts is shown below:
   necessary, and writing the package Makevars file that is used to
   compile the C++ code in the R package.
 
-- `tools/nixlibs.R` - this script is called by `configure` on Linux and
-  macOS (or on any non-windows OS with the environment variable
+- `tools/get-libarrow.R` - this script is called by `configure` on Linux
+  and macOS (or on any non-windows OS with the environment variable
   `FORCE_BUNDLED_BUILD=true`). On windows this script is called by
   `configure.win` when environment variable `ARROW_HOME` is not set. It
   looks for an existing libarrow installation, and if it can’t find one
@@ -41,7 +41,7 @@ An overview of these scripts is shown below:
   could be found, the script sets up the build process for our bundled
   builds (which is the default on linux) and checks for dependencies.
 
-- `inst/build_arrow_static.sh` - called by `tools/nixlibs.R` when
+- `inst/build_arrow_static.sh` - called by `tools/get-libarrow.R` when
   libarrow needs to be built. It builds libarrow for a bundled, static
   build, and mirrors the steps described in the [Arrow R developer
   guide](https://arrow.apache.org/docs/r/articles/developers/setup.md)
@@ -118,8 +118,8 @@ script will next attempt to download prebuilt libarrow binaries that
 match your both your local operating system, required dependencies
 (e.g. openssl version) and arrow R package version.
 
-These are used automatically on many Linux distributions (x86_64
-architecture only), according to the
+These are used automatically on many Linux distributions, according to
+the
 [allowlist](https://github.com/apache/arrow/blob/main/r/tools/nixlibs-allowlist.txt).
 If your distribution isn’t in the list, you can opt-in by setting the
 `NOT_CRAN` environment variable before you call

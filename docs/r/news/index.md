@@ -1,6 +1,22 @@
 # Changelog
 
+## arrow 27.0.0
+
 ## arrow 26.0.1
+
+CRAN release: 2026-11-08
+
+### Minor improvements and fixes
+
+- Fix building from source on macOS with SDKs older than 13.3
+  ([\#55267](https://github.com/apache/arrow/issues/55267)).
+- Update bundled Brotli to 1.2.1, and use it in Windows binaries instead
+  of the version from Rtools
+  ([\#55165](https://github.com/apache/arrow/issues/55165)).
+
+## arrow 26.0.0
+
+CRAN release: 2026-10-24
 
 ### Breaking changes
 
