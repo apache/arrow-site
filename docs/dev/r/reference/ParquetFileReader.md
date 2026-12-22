@@ -43,16 +43,31 @@ and takes the following arguments:
   [`arrow::Schema`](https://arrow.apache.org/docs/r/reference/Schema-class.md)
   of the data in the file
 
-- `$ReadColumn(i)`: read the `i`th column (0-based) as a
+- `$ReadColumn(i)`: read the `i`th field (1-based) of the schema
+  returned by `$GetSchema()` as a
   [ChunkedArray](https://arrow.apache.org/docs/r/reference/ChunkedArray-class.md).
 
 ## Active bindings
 
 - `$num_rows`: number of rows.
 
-- `$num_columns`: number of columns.
+- `$num_columns`: number of columns. See "Nested columns" below if the
+  file has any.
 
 - `$num_row_groups`: number of row groups.
+
+## Nested columns
+
+If the file has no nested columns (structs, lists or maps),
+`column_indices` are simply the positions of the columns in
+`$GetSchema()`.
+
+When the file contains nested fields, Parquet stores them as one column
+per innermost child, called a leaf column, and `column_indices` and
+`$num_columns` count leaf columns. For example, in a file with fields
+`a`, `s` (a struct with children `x` and `y`) and `b`, the leaf columns
+are `a` (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a
+nested field's leaves returns that field with only those children.
 
 ## Examples
 
