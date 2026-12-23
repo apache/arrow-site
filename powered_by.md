@@ -209,6 +209,9 @@ short description of your use case.
   Parquet format. Petastorm supports popular Python-based machine learning
   (ML) frameworks such as Tensorflow, Pytorch, and PySpark. It can also be
   used from pure Python code.
+* **[PhotonData][70]:** PhotonData is a Python library that downloads stock,
+  ETF, futures and crypto prices and keeps them in local Parquet files. It uses
+  PyArrow to read and write those files, and they can be queried with DuckDB.
 * **[Polars][40]:** Polars is a blazingly fast DataFrame library and query engine 
   that aims to utilize modern hardware efficiently. 
   (e.g. multi-threading, SIMD vectorization, hiding memory latencies). 
@@ -346,3 +349,4 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://github.com/photon-research/photondata
