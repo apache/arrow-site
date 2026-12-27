@@ -188,6 +188,11 @@ short description of your use case.
 * **[MATLAB][30]:** A numerical computing environment for engineers and
   scientists. MATLAB uses Apache Arrow to support reading and writing Parquet
   and Feather files.
+* **[OLake Go][70]:** OLake Go is an open-source EL (Extract-Load) platform that
+  writes Apache Iceberg tables or Parquet files to object storage. It has an Apache
+  Arrow-based Iceberg writer that writes data and delete files to object storage and
+  registers them via the Iceberg Java API, supporting both full-refresh and CDC via
+  equality deletes.
 * **[OmniSci][10] (formerly MapD):** In-memory columnar SQL engine designed to run
   on both GPUs and CPUs. OmniSci supports Arrow for data ingest and data interchange
   via CUDA IPC handles. This work is part of the [GPU Open Analytics Initiative][11]
@@ -346,3 +351,4 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://olake.io/
