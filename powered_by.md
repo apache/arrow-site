@@ -252,6 +252,12 @@ short description of your use case.
   between databases, data warehouses, and lakehouses. Supermetal uses Apache Arrow's
   Rust implementation to represent snapshots and database changes and to write
   Parquet files for loading into data warehouses and lakes.
+* **[The Face Report][70]:** Publishes a CC-BY 4.0 aggregate reference dataset of
+  2.05 million anonymized facial-proportion and symmetry-score analyses in Apache Parquet
+  and Arrow IPC (Feather v2) formats, paired with the open-source
+  [face-proportions-stats][71] Python library (`pyarrow` typed schemas, Parquet/Feather
+  and IPC stream I/O, and vectorized `pyarrow.compute` ratio kernels with PyCapsule
+  interoperability).
 * **[TileDB][32]:** TileDB is an open-source, cloud-optimized engine for storing
   and accessing dense/sparse multi-dimensional arrays and dataframes. It is an
   embeddable C++ library that works on Linux, macOS, and Windows, which comes
@@ -346,3 +352,5 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://thefacereport.com/developers
+[71]: https://docs.thefacereport.com/arrow/
