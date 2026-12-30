@@ -170,6 +170,11 @@ short description of your use case.
   serve as input for our implemented ML algorithms. Those dataframes can be
   accessed from the FPGAs with a single DMA operation by implementing a shared
   memory communication schema.
+* **[Infino][70]:** Open source embedded search library written in Rust for
+  BM25, vector and SQL search over Parquet. Infino uses Apache Arrow (arrow-rs)
+  as its in-memory format, Apache Parquet as its storage format with the search
+  index stored inside each file, Apache DataFusion for SQL execution, and the
+  object_store crate for local disk, S3, Azure and GCS access.
 * **[InfluxDB IOx][42]:** InfluxDB IOx is an open source time series database
   written in Rust.  It is the future core of InfluxDB; supporting
   industry standard SQL, InfluxQL, and Flux. IOx uses Apache Arrow as its in-memory
@@ -346,3 +351,4 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://github.com/infino-ai/infino
