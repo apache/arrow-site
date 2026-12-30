@@ -245,6 +245,12 @@ short description of your use case.
   to locally materialize, accelerate, and query datasets from any database,
   data warehouse, or data lake. Spice.ai OSS uses Arrow along with DataFusion internally,
   and supports Flight and Flight SQL connectivity.
+* **[SolarGridCheck][70]:** Publishes UK solar PV regional and postcode-area yield
+  scenario datasets (14,520 rows across 121 UK postcode areas) and DESNZ REPD Q3 2026
+  regional renewable planning summaries in Apache Parquet and GeoParquet v1.1.0 formats,
+  paired with the open-source [uk-solar-arrow][71] Python library (`pyarrow` typed
+  schemas, `pyarrow.parquet`, `pyarrow.feather` Arrow IPC v2 export, and vectorised
+  `pyarrow.compute` filtering).
 * **[Squey][57]:** Squey is an open-source visualization software designed to interactively
   explore and understand large amounts of columnar data.
   It uses Apache Arrow C++ library (with Arrow Compute) to import and export Parquet files.
@@ -346,3 +352,5 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://solargridcheck.co.uk/developers
+[71]: https://github.com/TaroSchenker/uk-solar-arrow
