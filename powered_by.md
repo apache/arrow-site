@@ -218,6 +218,10 @@ short description of your use case.
 * **[Query.Farm][65]:** [Airport][66] uses Apache Arrow Flight and the Arrow C++
   library to query remote data services from DuckDB SQL. [VGI][67] uses Arrow IPC
   to exchange tabular data between DuckDB and workers written in many languages.
+* **[QueryFlux][70]:** An open source SQL proxy and router in Rust for Trino, DuckDB,
+  StarRocks and other engines. QueryFlux uses the Arrow Rust implementation for query
+  results, accepts Arrow Flight SQL clients, and connects to data warehouses through
+  ADBC drivers.
 * **[Quilt Data][13]:** Quilt is a data package manager, designed to make
   managing data as easy as managing code. It supports Parquet format via
   pyarrow for data access.
@@ -346,3 +350,4 @@ short description of your use case.
 [67]: https://query.farm/vgi/
 [68]: https://supermetal.io/
 [69]: https://opteryx.app/
+[70]: https://github.com/lakeops-org/queryflux
